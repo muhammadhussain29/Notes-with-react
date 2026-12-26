@@ -2,6 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
+@layer base {
+  body {
+    @apply bg-[#f3f5fb] text-slate-900 antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.blue.700");
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(15 23 42 / 0.45);
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-4 font-medium transition-colors;
+  }
+  .button-primary {
+    @apply button bg-blue-700 text-white hover:bg-blue-800;
+  }
+  .button-secondary {
+    @apply button border border-slate-300 bg-white hover:border-slate-500;
+  }
+  .button-danger {
+    @apply button bg-red-700 text-white hover:bg-red-800;
+  }
+  .field {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 placeholder:text-slate-500;
+  }
 }
